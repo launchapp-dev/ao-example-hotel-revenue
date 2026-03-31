@@ -1,0 +1,52 @@
+{
+  "description": "Distribution channel configuration. Rates must maintain parity: direct ≤ OTA (net equivalent).",
+  "channels": {
+    "direct": {
+      "name": "Direct (Hotel Website + Phone)",
+      "commission_pct": 0,
+      "markup_pct": 0,
+      "note": "Best rate guaranteed. Apply loyalty tier discounts on top.",
+      "loyalty_discounts": {
+        "silver": 0.05,
+        "gold":   0.08,
+        "platinum": 0.12
+      },
+      "rate_parity_rule": "must_be_best_public_rate"
+    },
+    "expedia": {
+      "name": "Expedia (Hotels.com, Vrbo bundle)",
+      "commission_pct": 18,
+      "markup_pct": 21.95,
+      "note": "Add markup so hotel nets same as direct after 18% commission",
+      "rate_parity_rule": "direct_must_be_equal_or_lower"
+    },
+    "booking_com": {
+      "name": "Booking.com",
+      "commission_pct": 15,
+      "markup_pct": 17.65,
+      "note": "Add markup so hotel nets same as direct after 15% commission",
+      "rate_parity_rule": "direct_must_be_equal_or_lower"
+    },
+    "corporate": {
+      "name": "Corporate / LNR Accounts",
+      "commission_pct": 0,
+      "markup_pct": 0,
+      "note": "Contracted rates — only update at contract renewal. Fixed until contract end date.",
+      "contracted_accounts": [
+        { "company": "Dell Technologies",   "room_type": "standard", "rate": 179, "contract_end": "2026-12-31" },
+        { "company": "Applied Materials",   "room_type": "standard", "rate": 189, "contract_end": "2026-09-30" },
+        { "company": "Oracle Corporation",  "room_type": "deluxe",   "rate": 229, "contract_end": "2026-12-31" }
+      ]
+    },
+    "group": {
+      "name": "Group / Wholesale",
+      "commission_pct": 10,
+      "volume_discount_pct": 15,
+      "note": "Minimum 10 rooms, 3-night minimum stay, 30-day advance booking required",
+      "minimum_rooms": 10,
+      "minimum_stay_nights": 3,
+      "advance_booking_days": 30
+    }
+  },
+  "rate_parity_policy": "Direct channel must always equal or beat all public OTA rates. Corporate and group may be lower based on volume/contract."
+}

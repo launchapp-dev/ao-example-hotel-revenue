@@ -1,0 +1,35 @@
+{
+  "description": "Floor and ceiling rates per room type per season. Rates must always stay within these bounds.",
+  "seasons": {
+    "high": {
+      "months": [3, 4, 10, 11],
+      "note": "SXSW season and fall conference season",
+      "bounds": {
+        "standard":  { "floor": 179, "ceiling": 449 },
+        "deluxe":    { "floor": 229, "ceiling": 599 },
+        "suite":     { "floor": 349, "ceiling": 899 },
+        "penthouse": { "floor": 599, "ceiling": 1499 }
+      }
+    },
+    "shoulder": {
+      "months": [1, 2, 5, 9, 12],
+      "note": "Moderate demand months",
+      "bounds": {
+        "standard":  { "floor": 139, "ceiling": 329 },
+        "deluxe":    { "floor": 179, "ceiling": 429 },
+        "suite":     { "floor": 279, "ceiling": 649 },
+        "penthouse": { "floor": 449, "ceiling": 1099 }
+      }
+    },
+    "low": {
+      "months": [6, 7, 8],
+      "note": "Summer slow season (heat drives leisure away)",
+      "bounds": {
+        "standard":  { "floor": 109, "ceiling": 249 },
+        "deluxe":    { "floor": 149, "ceiling": 329 },
+        "suite":     { "floor": 229, "ceiling": 499 },
+        "penthouse": { "floor": 369, "ceiling": 849 }
+      }
+    }
+  }
+}

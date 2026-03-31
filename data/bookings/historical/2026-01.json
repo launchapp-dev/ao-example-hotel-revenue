@@ -1,0 +1,24 @@
+{
+  "month": "2026-01",
+  "summary": {
+    "total_room_nights_sold": 4186,
+    "total_available_room_nights": 6200,
+    "occupancy_pct": 0.675,
+    "adr": 198.40,
+    "revpar": 133.92,
+    "total_revenue": 830440.00
+  },
+  "by_room_type": {
+    "standard":  { "occupancy_pct": 0.71, "adr": 164.20, "revpar": 116.58 },
+    "deluxe":    { "occupancy_pct": 0.68, "adr": 214.80, "revpar": 146.06 },
+    "suite":     { "occupancy_pct": 0.62, "adr": 324.60, "revpar": 201.25 },
+    "penthouse": { "occupancy_pct": 0.55, "adr": 542.00, "revpar": 298.10 }
+  },
+  "channel_mix": {
+    "direct": 0.34,
+    "expedia": 0.28,
+    "booking_com": 0.22,
+    "corporate": 0.12,
+    "group": 0.04
+  }
+}

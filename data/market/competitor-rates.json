@@ -1,0 +1,64 @@
+{
+  "scraped_date": "2026-03-29",
+  "competitors": {
+    "the-capitol-grand": {
+      "name": "The Capitol Grand",
+      "rates": [
+        { "date": "2026-03-30", "room_type": "standard", "bar": 229, "vs_prior_day": 0 },
+        { "date": "2026-03-31", "room_type": "standard", "bar": 249, "vs_prior_day": 20 },
+        { "date": "2026-04-01", "room_type": "standard", "bar": 259, "vs_prior_day": 10 },
+        { "date": "2026-04-02", "room_type": "standard", "bar": 249, "vs_prior_day": 0 },
+        { "date": "2026-04-03", "room_type": "standard", "bar": 219, "vs_prior_day": 0 },
+        { "date": "2026-04-04", "room_type": "standard", "bar": 189, "vs_prior_day": 0 },
+        { "date": "2026-04-05", "room_type": "standard", "bar": 339, "vs_prior_day": 150 },
+        { "date": "2026-03-30", "room_type": "deluxe",   "bar": 289, "vs_prior_day": 0 },
+        { "date": "2026-03-31", "room_type": "deluxe",   "bar": 319, "vs_prior_day": 30 },
+        { "date": "2026-04-05", "room_type": "deluxe",   "bar": 429, "vs_prior_day": 110 }
+      ],
+      "flags": [
+        "Rate jump on Apr 5 (+$150 standard) — UT football game pricing",
+        "Mar 31 +$20 increase — conference demand response"
+      ]
+    },
+    "austin-tower-hotel": {
+      "name": "Austin Tower Hotel",
+      "rates": [
+        { "date": "2026-03-30", "room_type": "standard", "bar": 199, "vs_prior_day": 0 },
+        { "date": "2026-03-31", "room_type": "standard", "bar": 219, "vs_prior_day": 20 },
+        { "date": "2026-04-05", "room_type": "standard", "bar": 299, "vs_prior_day": 80 }
+      ],
+      "flags": [
+        "Consistently $30-40 below comp set — value positioning"
+      ]
+    },
+    "sixth-street-inn": {
+      "name": "Sixth Street Inn & Suites",
+      "rates": [
+        { "date": "2026-03-30", "room_type": "standard", "bar": 149, "vs_prior_day": 0 },
+        { "date": "2026-03-31", "room_type": "standard", "bar": 169, "vs_prior_day": 20 },
+        { "date": "2026-04-05", "room_type": "standard", "bar": 239, "vs_prior_day": 70 }
+      ],
+      "flags": []
+    },
+    "congress-place": {
+      "name": "Congress Place Hotel",
+      "rates": [
+        { "date": "2026-03-30", "room_type": "standard", "bar": 349, "vs_prior_day": 0 },
+        { "date": "2026-03-31", "room_type": "standard", "bar": 379, "vs_prior_day": 30 },
+        { "date": "2026-04-05", "room_type": "standard", "bar": 549, "vs_prior_day": 170 },
+        { "date": "2026-03-30", "room_type": "suite",    "bar": 699, "vs_prior_day": 0 },
+        { "date": "2026-04-05", "room_type": "suite",    "bar": 999, "vs_prior_day": 300 }
+      ],
+      "flags": [
+        "Luxury anchor — tracks 50-60% above us",
+        "UT game: suite rates up $300 — very aggressive"
+      ]
+    }
+  },
+  "market_summary": {
+    "avg_comp_set_standard_rate_today": 232,
+    "our_current_standard_rate": 219,
+    "our_position": "below_market",
+    "recommended_action": "Consider +$15-20 increase to align with market on conference week"
+  }
+}

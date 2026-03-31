@@ -1,0 +1,35 @@
+{
+  "description": "Maximum overbooking levels by room type, based on historical no-show and cancellation rates. Overbooking beyond these levels requires manual approval.",
+  "policy": {
+    "standard": {
+      "historical_noshow_rate": 0.04,
+      "historical_cancellation_rate_last_24h": 0.06,
+      "max_overbooking_rooms": 6,
+      "max_overbooking_pct": 0.06,
+      "walk_compensation": "upgrade if available, otherwise $200 voucher + competitor hotel at our cost"
+    },
+    "deluxe": {
+      "historical_noshow_rate": 0.03,
+      "historical_cancellation_rate_last_24h": 0.04,
+      "max_overbooking_rooms": 3,
+      "max_overbooking_pct": 0.05,
+      "walk_compensation": "upgrade if available, otherwise $300 voucher + competitor hotel at our cost"
+    },
+    "suite": {
+      "historical_noshow_rate": 0.02,
+      "historical_cancellation_rate_last_24h": 0.03,
+      "max_overbooking_rooms": 1,
+      "max_overbooking_pct": 0.03,
+      "walk_compensation": "penthouse upgrade if available, otherwise $500 voucher + competitor hotel at our cost"
+    },
+    "penthouse": {
+      "historical_noshow_rate": 0.01,
+      "historical_cancellation_rate_last_24h": 0.02,
+      "max_overbooking_rooms": 0,
+      "max_overbooking_pct": 0.00,
+      "walk_compensation": "never overbook penthouses"
+    }
+  },
+  "event_day_policy": "Reduce overbooking levels by 50% on high-demand event days (sold-out market risk)",
+  "review_cadence": "Reassess historical rates quarterly"
+}

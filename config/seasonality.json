@@ -1,0 +1,59 @@
+{
+  "description": "Season definitions for The Meridian Austin. Season affects rate boundary selection and demand baseline expectations.",
+  "seasons": {
+    "high": {
+      "label": "High Season",
+      "months": [3, 4, 10, 11],
+      "baseline_occupancy": 0.82,
+      "baseline_adr": 265,
+      "key_demand_drivers": [
+        "SXSW (March)",
+        "Austin City Limits Music Festival (October)",
+        "Formula 1 US Grand Prix (October)",
+        "University of Texas home football games (Sep-Nov)",
+        "Spring corporate conference season"
+      ]
+    },
+    "shoulder": {
+      "label": "Shoulder Season",
+      "months": [1, 2, 5, 9, 12],
+      "baseline_occupancy": 0.68,
+      "baseline_adr": 215,
+      "key_demand_drivers": [
+        "Corporate transient (Jan-Feb, Sep)",
+        "Holiday leisure (Dec)",
+        "Memorial Day weekend (May)",
+        "State government activity (year-round)"
+      ]
+    },
+    "low": {
+      "label": "Low Season",
+      "months": [6, 7, 8],
+      "baseline_occupancy": 0.55,
+      "baseline_adr": 169,
+      "key_demand_drivers": [
+        "Summer family leisure (reduced — heat)",
+        "UT summer sessions",
+        "Light convention activity"
+      ],
+      "promotion_strategy": "Offer summer packages (pool access, F&B credits) to stimulate leisure demand"
+    }
+  },
+  "day_of_week_multipliers": {
+    "monday":    0.85,
+    "tuesday":   1.10,
+    "wednesday": 1.12,
+    "thursday":  1.08,
+    "friday":    1.15,
+    "saturday":  1.18,
+    "sunday":    0.78
+  },
+  "booking_pace_benchmarks": {
+    "description": "Expected on-the-books occupancy X days before arrival (high season)",
+    "90_days_out": 0.25,
+    "60_days_out": 0.45,
+    "30_days_out": 0.62,
+    "14_days_out": 0.74,
+    "7_days_out":  0.83
+  }
+}

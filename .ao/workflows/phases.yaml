@@ -1,0 +1,211 @@
+phases:
+  # --- Daily Rate Optimization ---
+
+  load-booking-data:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "scripts/load-booking-data.sh"]
+      cwd_mode: task_root
+      timeout_secs: 60
+
+  forecast-demand:
+    mode: agent
+    agent: demand-forecaster
+    directive: |
+      Analyze current booking data and forecast demand by room type.
+
+      1. Read consolidated booking snapshot from data/snapshots/today.json
+      2. Read event calendar from data/market/events.json
+      3. Read seasonality config from config/seasonality.json
+      4. Read historical booking data from data/bookings/historical/
+
+      For each room type (standard, deluxe, suite, penthouse), forecast:
+      - Occupancy % for next 7, 14, and 30 days
+      - Demand trend (increasing, stable, decreasing)
+      - Key demand drivers (events, day-of-week, seasonal)
+      - Price elasticity estimate per segment (leisure, business, group)
+
+      Write forecast to data/forecasts/demand-forecast.json.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  scrape-competitors:
+    mode: agent
+    agent: rate-scraper
+    directive: |
+      Gather competitive intelligence for today's rate decisions.
+
+      1. Read competitor configuration from config/competitors.json
+      2. Use Playwright to browse OTA pages for each competitor hotel
+         - Capture rates by room type for the next 14 days
+         - Note any promotions, packages, or sold-out dates
+      3. Use fetch to pull local event calendar updates
+      4. Compare today's rates vs yesterday's (from data/market/competitor-rates.json)
+      5. Flag significant changes (>10% rate moves, new promotions, sold-out dates)
+
+      Write results to:
+      - data/market/competitor-rates.json (current competitive rates)
+      - data/market/events-update.json (any new events discovered)
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  calculate-optimal-rates:
+    mode: agent
+    agent: rate-strategist
+    directive: |
+      Calculate optimal room rates for each room type and date.
+
+      Read inputs:
+      - data/forecasts/demand-forecast.json (demand forecast)
+      - data/market/competitor-rates.json (competitor intel)
+      - data/rates/current-rates.json (current active rates)
+      - config/rate-boundaries.json (floor/ceiling constraints)
+      - config/overbooking-policy.json (max overbooking levels)
+
+      For each room type × date (next 14 days):
+      1. Determine base rate using demand forecast and competitor positioning
+      2. Apply rate fences (advance purchase -15%, non-refundable -20%, member -10%)
+      3. Calculate overbooking level based on historical no-show and cancellation rates
+      4. Validate all rates within floor/ceiling boundaries
+      5. Ensure room type hierarchy is maintained (standard < deluxe < suite < penthouse)
+
+      Use sequential-thinking to work through the multi-factor optimization.
+
+      Write recommendations to data/rates/recommended-rates.json.
+      Include rate_changes_summary and revenue_impact_estimate in your verdict.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, reasoning, rate_changes_summary, revenue_impact_estimate]
+
+  review-rate-actions:
+    mode: agent
+    agent: rate-strategist
+    directive: |
+      Review and validate rate recommendations before distribution.
+
+      Read data/rates/recommended-rates.json and validate:
+      1. All rates within configured floor/ceiling (config/rate-boundaries.json)
+      2. Rate parity: direct channel rate ≤ OTA rate for every room type and date
+      3. No hierarchy inversions (standard < deluxe < suite < penthouse for every date)
+      4. Overbooking levels within policy maximums (config/overbooking-policy.json)
+      5. Total projected revenue within ±15% of budget targets
+      6. No single-day rate swings > 25% from current rates (prevents rate shock)
+
+      If all checks pass: verdict approve.
+      If fixable issues found: verdict rework with specific corrections needed.
+      If market anomaly or unusual conditions detected: verdict escalate.
+    capabilities:
+      mutates_state: false
+      writes_files: false
+    decision_contract:
+      required_fields: [verdict, reasoning, violations_found]
+
+  distribute-rates:
+    mode: agent
+    agent: channel-manager
+    directive: |
+      Distribute approved rates across all booking channels.
+
+      1. Read approved rates from data/rates/recommended-rates.json
+      2. Read channel config from config/channels.json
+      3. For each channel, generate rate file:
+         - direct-rates.json: best rate, apply loyalty tier discounts
+         - ota-rates.json: base rate + commission offset
+         - corporate-rates.json: contracted rates (only update if contract allows)
+         - group-rates.json: volume-discounted block rates
+      4. Write channel files to data/distribution/
+      5. Append all changes to data/audit/rate-change-log.json with timestamps
+
+      Ensure rate parity compliance across all channels.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  generate-daily-summary:
+    mode: agent
+    agent: revenue-reporter
+    directive: |
+      Generate today's rate recommendation summary report.
+
+      Read all available data:
+      - data/rates/recommended-rates.json
+      - data/forecasts/demand-forecast.json
+      - data/market/competitor-rates.json
+      - data/distribution/ (channel rate files)
+
+      Produce a daily summary report including:
+      - Rate changes made (table: room type, old → new, % change, reason)
+      - Occupancy forecast snapshot (7/14/30 day by room type)
+      - Competitor positioning (where we stand vs comp set)
+      - Revenue projection (estimated RevPAR, ADR, total revenue)
+      - Escalations or flags requiring attention
+
+      Write report to reports/daily/rate-summary-today.md.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  # --- Weekly Performance Review ---
+
+  aggregate-weekly-data:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "scripts/aggregate-weekly.sh"]
+      cwd_mode: task_root
+      timeout_secs: 120
+
+  analyze-performance:
+    mode: agent
+    agent: revenue-reporter
+    directive: |
+      Analyze weekly revenue performance.
+
+      Read data/weekly/performance-data.json and analyze:
+      1. Actual vs forecast occupancy — calculate MAPE (Mean Absolute Percentage Error)
+      2. RevPAR: actual vs budget vs prior year same week
+      3. ADR: actual vs comp set average
+      4. Channel mix: % revenue by channel, shifts from prior week
+      5. Rate strategy wins and misses:
+         - Dates where rate increases captured demand without dropping occupancy
+         - Dates where we left money on the table (sold out too early = rates too low)
+         - Dates where rate decreases failed to stimulate demand
+      6. Overbooking effectiveness: walks vs no-shows net impact
+
+      Use sequential-thinking for structured multi-metric analysis.
+      Write analysis to data/weekly/analysis.json.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  generate-weekly-report:
+    mode: agent
+    agent: revenue-reporter
+    directive: |
+      Generate the executive weekly revenue report.
+
+      Read data/weekly/analysis.json and produce a polished markdown report:
+
+      Structure:
+      1. **Executive Summary** — 3-sentence overview of the week
+      2. **KPI Dashboard** — table with RevPAR, ADR, Occupancy, Total Revenue
+         (actual, budget, variance, prior year, YoY change)
+      3. **Demand & Occupancy** — occupancy by room type, booking pace trends
+      4. **Rate Strategy Review** — what worked, what didn't, key rate decisions
+      5. **Competitive Position** — rate index vs comp set, market share indicators
+      6. **Channel Performance** — revenue by channel, cost of acquisition
+      7. **Forecast Accuracy** — predicted vs actual, MAPE score
+      8. **Next Week Outlook** — upcoming events, expected demand, strategy recommendations
+
+      Write to reports/weekly/revenue-report-latest.md.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true

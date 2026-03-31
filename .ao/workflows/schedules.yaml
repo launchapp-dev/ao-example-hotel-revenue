@@ -1,0 +1,10 @@
+schedules:
+  - id: daily-rate-optimization
+    cron: "0 6 * * *"
+    workflow_ref: daily-rate-optimization
+    enabled: true
+
+  - id: weekly-performance-review
+    cron: "0 8 * * 1"
+    workflow_ref: weekly-performance-review
+    enabled: true

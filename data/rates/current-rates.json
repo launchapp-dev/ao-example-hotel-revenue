@@ -1,0 +1,41 @@
+{
+  "effective_date": "2026-03-30",
+  "hotel": "The Meridian",
+  "rates": [
+    {
+      "room_type": "standard",
+      "bar": 219,
+      "advance_purchase_7day": 186,
+      "non_refundable": 175,
+      "member_rate": 197,
+      "max_overbooking": 4
+    },
+    {
+      "room_type": "deluxe",
+      "bar": 279,
+      "advance_purchase_7day": 237,
+      "non_refundable": 223,
+      "member_rate": 251,
+      "max_overbooking": 2
+    },
+    {
+      "room_type": "suite",
+      "bar": 429,
+      "advance_purchase_7day": 365,
+      "non_refundable": 343,
+      "member_rate": 386,
+      "max_overbooking": 1
+    },
+    {
+      "room_type": "penthouse",
+      "bar": 749,
+      "advance_purchase_7day": 637,
+      "non_refundable": 599,
+      "member_rate": 674,
+      "max_overbooking": 0
+    }
+  ],
+  "last_updated": "2026-03-29T06:22:00Z",
+  "updated_by": "rate-strategist",
+  "notes": "Rates elevated from base — high season with conference activity"
+}

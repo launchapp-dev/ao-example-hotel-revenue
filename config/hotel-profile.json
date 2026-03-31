@@ -1,0 +1,38 @@
+{
+  "name": "The Meridian",
+  "brand": "Meridian Boutique Collection",
+  "location": {
+    "city": "Austin",
+    "state": "TX",
+    "market": "Austin Downtown"
+  },
+  "total_rooms": 200,
+  "room_types": {
+    "standard": {
+      "count": 100,
+      "description": "Standard King or Double Queen, city view",
+      "square_feet": 320
+    },
+    "deluxe": {
+      "count": 60,
+      "description": "Deluxe King, premium city or pool view",
+      "square_feet": 420
+    },
+    "suite": {
+      "count": 32,
+      "description": "Junior Suite with separate sitting area",
+      "square_feet": 640
+    },
+    "penthouse": {
+      "count": 8,
+      "description": "Full Penthouse Suite, panoramic rooftop views",
+      "square_feet": 1200
+    }
+  },
+  "segments": ["leisure", "business", "group", "corporate"],
+  "amenities": ["rooftop pool", "fitness center", "full-service spa", "restaurant", "bar"],
+  "loyalty_program": "Meridian Rewards",
+  "year_opened": 2018,
+  "budget_revpar_annual": 165.00,
+  "comp_set_average_revpar": 152.00
+}

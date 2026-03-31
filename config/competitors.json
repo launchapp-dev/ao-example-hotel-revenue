@@ -1,0 +1,71 @@
+{
+  "description": "Competitor comp set — 4 downtown Austin hotels. OTA URLs are used by rate-scraper agent via Playwright.",
+  "comp_set": [
+    {
+      "id": "the-capitol-grand",
+      "name": "The Capitol Grand",
+      "stars": 4,
+      "total_rooms": 220,
+      "position": "direct competitor — similar boutique positioning",
+      "ota_urls": {
+        "expedia": "https://www.expedia.com/Austin-Hotels-The-Capitol-Grand.h123456.Hotel-Information",
+        "booking_com": "https://www.booking.com/hotel/us/capitol-grand-austin.html"
+      },
+      "typical_rate_range": {
+        "standard": { "low": 159, "high": 419 },
+        "deluxe":   { "low": 209, "high": 549 }
+      }
+    },
+    {
+      "id": "austin-tower-hotel",
+      "name": "Austin Tower Hotel",
+      "stars": 4,
+      "total_rooms": 310,
+      "position": "larger full-service competitor, slightly lower rates",
+      "ota_urls": {
+        "expedia": "https://www.expedia.com/Austin-Hotels-Austin-Tower.h234567.Hotel-Information",
+        "booking_com": "https://www.booking.com/hotel/us/austin-tower.html"
+      },
+      "typical_rate_range": {
+        "standard": { "low": 139, "high": 369 },
+        "deluxe":   { "low": 189, "high": 479 }
+      }
+    },
+    {
+      "id": "sixth-street-inn",
+      "name": "Sixth Street Inn & Suites",
+      "stars": 3,
+      "total_rooms": 145,
+      "position": "lower tier, price-sensitive segment",
+      "ota_urls": {
+        "expedia": "https://www.expedia.com/Austin-Hotels-Sixth-Street-Inn.h345678.Hotel-Information",
+        "booking_com": "https://www.booking.com/hotel/us/sixth-street-inn-austin.html"
+      },
+      "typical_rate_range": {
+        "standard": { "low": 99, "high": 289 },
+        "deluxe":   { "low": 139, "high": 359 }
+      }
+    },
+    {
+      "id": "congress-place",
+      "name": "Congress Place Hotel",
+      "stars": 5,
+      "total_rooms": 180,
+      "position": "luxury tier, rates above us — aspirational comp",
+      "ota_urls": {
+        "expedia": "https://www.expedia.com/Austin-Hotels-Congress-Place.h456789.Hotel-Information",
+        "booking_com": "https://www.booking.com/hotel/us/congress-place-austin.html"
+      },
+      "typical_rate_range": {
+        "standard": { "low": 259, "high": 599 },
+        "suite":    { "low": 499, "high": 1099 }
+      }
+    }
+  ],
+  "scrape_config": {
+    "check_dates_ahead": 14,
+    "flag_change_threshold_pct": 10,
+    "retry_on_failure": 2,
+    "headless": true
+  }
+}

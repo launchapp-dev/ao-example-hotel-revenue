@@ -1,0 +1,50 @@
+{
+  "last_updated": "2026-03-29",
+  "market": "Austin, TX",
+  "events": [
+    {
+      "name": "Austin Tech Summit",
+      "type": "conference",
+      "venue": "Austin Convention Center",
+      "start_date": "2026-03-31",
+      "end_date": "2026-04-02",
+      "expected_attendees": 8000,
+      "demand_impact": "high",
+      "estimated_occupancy_lift_pct": 18,
+      "notes": "Annual enterprise tech conference — heavy corporate segment, low price sensitivity"
+    },
+    {
+      "name": "UT Longhorns vs Oklahoma (home game)",
+      "type": "sports",
+      "venue": "Darrell K Royal Stadium",
+      "start_date": "2026-04-05",
+      "end_date": "2026-04-05",
+      "expected_attendees": 95000,
+      "demand_impact": "very_high",
+      "estimated_occupancy_lift_pct": 35,
+      "notes": "Rival game — drives both in-market and out-of-market leisure demand"
+    },
+    {
+      "name": "Austin Food & Wine Festival",
+      "type": "festival",
+      "venue": "Republic Square Park",
+      "start_date": "2026-04-10",
+      "end_date": "2026-04-12",
+      "expected_attendees": 12000,
+      "demand_impact": "moderate",
+      "estimated_occupancy_lift_pct": 10,
+      "notes": "Leisure segment, weekend event — expect Saturday sell-out"
+    },
+    {
+      "name": "South by Southwest (SXSW) 2026",
+      "type": "festival_conference",
+      "venue": "Multiple downtown venues",
+      "start_date": "2026-03-06",
+      "end_date": "2026-03-15",
+      "expected_attendees": 280000,
+      "demand_impact": "extreme",
+      "estimated_occupancy_lift_pct": 55,
+      "notes": "Already passed — included for historical context. Drove 100% occupancy + waiting list."
+    }
+  ]
+}

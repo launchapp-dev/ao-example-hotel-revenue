@@ -1,0 +1,74 @@
+{
+  "snapshot_date": "2026-03-30",
+  "hotel": "The Meridian",
+  "on_the_books": [
+    {
+      "date": "2026-03-30",
+      "room_type": "standard",  "rooms_booked": 82, "total_rooms": 100, "occupancy_pct": 0.82
+    },
+    {
+      "date": "2026-03-30",
+      "room_type": "deluxe",    "rooms_booked": 48, "total_rooms": 60,  "occupancy_pct": 0.80
+    },
+    {
+      "date": "2026-03-30",
+      "room_type": "suite",     "rooms_booked": 24, "total_rooms": 32,  "occupancy_pct": 0.75
+    },
+    {
+      "date": "2026-03-30",
+      "room_type": "penthouse", "rooms_booked": 6,  "total_rooms": 8,   "occupancy_pct": 0.75
+    },
+    {
+      "date": "2026-03-31",
+      "room_type": "standard",  "rooms_booked": 74, "total_rooms": 100, "occupancy_pct": 0.74
+    },
+    {
+      "date": "2026-03-31",
+      "room_type": "deluxe",    "rooms_booked": 43, "total_rooms": 60,  "occupancy_pct": 0.72
+    },
+    {
+      "date": "2026-03-31",
+      "room_type": "suite",     "rooms_booked": 20, "total_rooms": 32,  "occupancy_pct": 0.63
+    },
+    {
+      "date": "2026-03-31",
+      "room_type": "penthouse", "rooms_booked": 5,  "total_rooms": 8,   "occupancy_pct": 0.63
+    },
+    {
+      "date": "2026-04-01",
+      "room_type": "standard",  "rooms_booked": 61, "total_rooms": 100, "occupancy_pct": 0.61
+    },
+    {
+      "date": "2026-04-01",
+      "room_type": "deluxe",    "rooms_booked": 38, "total_rooms": 60,  "occupancy_pct": 0.63
+    },
+    {
+      "date": "2026-04-01",
+      "room_type": "suite",     "rooms_booked": 16, "total_rooms": 32,  "occupancy_pct": 0.50
+    },
+    {
+      "date": "2026-04-01",
+      "room_type": "penthouse", "rooms_booked": 4,  "total_rooms": 8,   "occupancy_pct": 0.50
+    },
+    {
+      "date": "2026-04-04",
+      "room_type": "standard",  "rooms_booked": 31, "total_rooms": 100, "occupancy_pct": 0.31
+    },
+    {
+      "date": "2026-04-04",
+      "room_type": "deluxe",    "rooms_booked": 18, "total_rooms": 60,  "occupancy_pct": 0.30
+    },
+    {
+      "date": "2026-04-04",
+      "room_type": "suite",     "rooms_booked": 7,  "total_rooms": 32,  "occupancy_pct": 0.22
+    },
+    {
+      "date": "2026-04-04",
+      "room_type": "penthouse", "rooms_booked": 2,  "total_rooms": 8,   "occupancy_pct": 0.25
+    }
+  ],
+  "pickup_vs_stly": {
+    "7_day_pickup": { "standard": 12, "deluxe": 8, "suite": 3, "penthouse": 1 },
+    "stly_note": "Same time last year occupancy for this week was avg 71% — current pace tracking +8pts ahead"
+  }
+}
